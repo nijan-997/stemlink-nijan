@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const tocLinks = [
+  { href: "#anatomy", label: "1. Agent anatomy" },
+  { href: "#method", label: "2. Our method" },
+  { href: "#company", label: "3. Meridian & Priya" },
+  { href: "#solution", label: "4. The solution" },
+  { href: "#ideate", label: "5. Ideate in FigJam" },
+  { href: "#documents", label: "6. Policy documents" },
+  { href: "#build-prompt", label: "7. Build prompt" },
+  { href: "#testing", label: "8. Test emails" },
+];
+
+export default function TableOfContents() {
+  const [active, setActive] = useState("anatomy");
+
+  useEffect(() => {
+    const ids = tocLinks.map((l) => l.href.slice(1));
+    const observers: IntersectionObserver[] = [];
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActive(id);
+        },
+        { rootMargin: "-20% 0px -65% 0px" }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  return (
+    <nav
+      aria-label="Session contents"
+      className="rounded-[18px] lg:sticky lg:top-[84px] lg:self-start"
+      style={{
+        background: "var(--surface)",
+        border: "1px solid var(--line)",
+        padding: "18px",
+      }}
+    >
+      {/* Mobile/tablet: 3-column grid. Desktop: vertical list */}
+      <p
+        className="text-xs uppercase font-extrabold mb-2"
+        style={{ color: "var(--muted)", letterSpacing: "0.1em", margin: "0 0 8px" }}
+      >
+        Session flow
+      </p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
+        {tocLinks.map(({ href, label }) => {
+          const id = href.slice(1);
+          const isActive = active === id;
+          return (
+            <a
+              key={href}
+              href={href}
+              className="toc-link rounded-[9px] text-sm font-semibold"
+              style={{
+                color: isActive ? "var(--indigo)" : "var(--ink)",
+                background: isActive ? "var(--surface-2)" : "transparent",
+                textDecoration: "none",
+                fontSize: "0.87rem",
+                fontWeight: 600,
+                padding: "7px 9px",
+                display: "block",
+              }}
+              onMouseEnter={(e) => {
+                if (!isActive)
+                  (e.currentTarget as HTMLElement).style.background =
+                    "var(--surface-2)";
+              }}
+              onMouseLeave={(e) => {
+                if (!isActive)
+                  (e.currentTarget as HTMLElement).style.background =
+                    "transparent";
+              }}
+            >
+              {label}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}

@@ -12,6 +12,7 @@ import {
 } from "@/components/Sections";
 import { BuildPromptSection } from "@/components/BuildPromptSection";
 import { TestingSection } from "@/components/TestingSection";
+import { YourTurnSection, QuestionsContactSection } from "@/components/WrapUpSections";
 
 export default function Home() {
   const shell = { width: "min(1180px, calc(100% - 32px))", margin: "0 auto" };
@@ -31,10 +32,10 @@ export default function Home() {
       <div style={shell} className="pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-7 items-start">
 
-          {/* Table of Contents */}
-          <AnimatedSection delay={80}>
+          {/* Table of Contents — sticky; no reveal wrapper (transform breaks sticky) */}
+          <aside className="sticky top-[68px] self-start z-10">
             <TableOfContents />
-          </AnimatedSection>
+          </aside>
 
           {/* Sections */}
           <main className="flex flex-col gap-5 min-w-0">
@@ -70,32 +71,12 @@ export default function Home() {
               <TestingSection />
             </AnimatedSection>
 
-            {/* Closing card */}
             <AnimatedSection delay={0}>
-              <section
-                className="rounded-[22px] p-10 text-center text-white"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--indigo), var(--indigo-dark))",
-                }}
-              >
-                <h2
-                  className="font-bold text-2xl"
-                  style={{ margin: "0 0 10px" }}
-                >
-                  Keep the loop human
-                </h2>
-                <p
-                  style={{
-                    maxWidth: "680px",
-                    color: "rgba(255,255,255,.82)",
-                    margin: "0 auto",
-                  }}
-                >
-                  Every decision is drafted, never sent. The agent decides what
-                  to propose — a person decides what happens next.
-                </p>
-              </section>
+              <YourTurnSection />
+            </AnimatedSection>
+
+            <AnimatedSection delay={0}>
+              <QuestionsContactSection />
             </AnimatedSection>
           </main>
         </div>

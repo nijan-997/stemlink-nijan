@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 export default function TopBar() {
   const [progress, setProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("");
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -26,36 +25,6 @@ export default function TopBar() {
       window.removeEventListener("scroll", onScroll);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
-
-  // Highlight active ToC link via IntersectionObserver
-  useEffect(() => {
-    const ids = [
-      "anatomy",
-      "method",
-      "company",
-      "solution",
-      "ideate",
-      "documents",
-      "build-prompt",
-      "testing",
-    ];
-    const observers: IntersectionObserver[] = [];
-
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { rootMargin: "-20% 0px -70% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-
-    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
   return (

@@ -31,6 +31,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This app lives in the `stemlink-app` folder. When importing the repo on [Vercel](https://vercel.com/new):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Set **Root Directory** to `stemlink-app`
+2. Framework preset should auto-detect as **Next.js**
+3. Deploy — no environment variables required
+
+Verify locally before deploying:
+
+```bash
+npm run lint
+npm run build
+npm start
+```

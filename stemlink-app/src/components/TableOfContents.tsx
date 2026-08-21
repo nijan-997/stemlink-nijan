@@ -11,6 +11,8 @@ const tocLinks = [
   { href: "#documents", label: "6. Policy documents" },
   { href: "#build-prompt", label: "7. Build prompt" },
   { href: "#testing", label: "8. Test emails" },
+  { href: "#your-turn", label: "9. Your turn" },
+  { href: "#questions", label: "10. Stay in touch" },
 ];
 
 export default function TableOfContents() {
@@ -38,11 +40,12 @@ export default function TableOfContents() {
   return (
     <nav
       aria-label="Session contents"
-      className="rounded-[18px] lg:sticky lg:top-[84px] lg:self-start"
+      className="rounded-[18px] max-h-[min(70vh,520px)] overflow-y-auto"
       style={{
         background: "var(--surface)",
         border: "1px solid var(--line)",
         padding: "18px",
+        boxShadow: "var(--shadow)",
       }}
     >
       {/* Mobile/tablet: 3-column grid. Desktop: vertical list */}

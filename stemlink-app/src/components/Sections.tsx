@@ -71,8 +71,8 @@ function FlowDiagram({
                 node.type === "decision"
                   ? "var(--indigo)"
                   : node.type === "branch"
-                  ? "var(--teal)"
-                  : "var(--surface)",
+                    ? "var(--teal)"
+                    : "var(--surface)",
               color:
                 node.type === "decision" || node.type === "branch"
                   ? "white"
@@ -192,6 +192,29 @@ export function MethodSection() {
 
 /* ── Section 3 — Meridian & Priya ───────────────────────── */
 export function CompanySection() {
+  const responsibilities = [
+    {
+      icon: "🔍",
+      title: "Review",
+      desc: "Checks every request against policy — return windows, documentation, and approval thresholds.",
+    },
+    {
+      icon: "⚖️",
+      title: "Decide",
+      desc: "Approve directly, reject with explanation, or escalate for manager sign-off when it exceeds her authority.",
+    },
+    {
+      icon: "✉️",
+      title: "Communicate",
+      desc: "Drafts a clear response to the partner — confirming a credit, explaining a rejection, or flagging review.",
+    },
+    {
+      icon: "📋",
+      title: "Log",
+      desc: "Keeps an auditable record of every request: approved, rejected, or still pending.",
+    },
+  ];
+
   return (
     <section
       id="company"
@@ -199,61 +222,166 @@ export function CompanySection() {
       style={card}
     >
       <SectionKicker>Today&apos;s scenario</SectionKicker>
-      <SectionHeading>Meridian Home Goods — meet Priya</SectionHeading>
+      <SectionHeading>The Company &amp; The Person</SectionHeading>
       <Lead>
-        A household products distributor selling through retail partners — no industry expertise needed to follow along.
+        Real context, zero jargon. Here&apos;s who we&apos;re building for and why it matters.
       </Lead>
 
-      <div className="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-5 mt-5 items-start">
-        {/* Persona card */}
+      {/* ── Row 1: Meridian Company ─────────────────── */}
+      <div
+        className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-5 mt-6 rounded-[18px] overflow-hidden"
+        style={{ border: "1px solid var(--line)", background: "var(--surface-2)" }}
+      >
+        {/* Warehouse illustration */}
         <div
-          className="card-hover rounded-[18px] p-5 text-white"
-          style={{
-            background: "linear-gradient(135deg, var(--indigo), var(--indigo-dark))",
-          }}
+          className="flex items-center justify-center p-6"
+          style={{ background: "var(--surface)" }}
         >
-          <div
-            className="grid place-items-center w-[54px] h-[54px] rounded-full font-black text-white mb-3"
-            style={{ background: "var(--amber)", fontSize: "1.3rem" }}
-          >
-            P
-          </div>
-          <h3 className="font-bold mb-0.5" style={{ fontSize: "1.2rem", margin: "0 0 2px" }}>
-            Priya
-          </h3>
-          <div className="mb-3" style={{ color: "rgba(255,255,255,.78)", fontSize: "0.85rem" }}>
-            Accounts Receivable Coordinator, Meridian Home Goods
-          </div>
-          <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,.88)", margin: 0 }}>
-            Reviews every partner request for return credits, checking each one against company policy before
-            approving, rejecting, or asking for more information.
-          </p>
+          <img
+            src="/meridian-warehouse.jpg"
+            alt="Meridian Home Goods warehouse illustration"
+            style={{
+              width: "100%",
+              maxWidth: "340px",
+              borderRadius: "12px",
+              objectFit: "contain",
+            }}
+          />
         </div>
 
-        {/* Pain points */}
-        <div>
-          <h4 className="font-bold mb-2.5" style={{ fontSize: "1rem", margin: "0 0 10px" }}>
-            Her pain points
-          </h4>
-          <ul className="m-0 p-0 list-none grid gap-2.5">
+        {/* Company info */}
+        <div className="p-6 flex flex-col justify-center gap-4">
+          <div>
+            <div
+              className="uppercase font-extrabold mb-1"
+              style={{ fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--indigo)" }}
+            >
+              The Company
+            </div>
+            <h3 className="font-bold" style={{ fontSize: "1.22rem", margin: "0 0 6px" }}>
+              Meridian Home Goods
+            </h3>
+            <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
+              A household goods distributor supplying cookware, storage solutions, and everyday home essentials.
+              Meridian runs a <strong style={{ color: "var(--ink)" }}>B2B model</strong> — its customers aren&apos;t
+              shoppers, they&apos;re retail partner businesses who bulk-order and resell.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
             {[
-              "Every request needs the same manual policy check — slow, and inconsistent depending on the day",
-              "Incomplete requests mean guessing or letting them sit unanswered for days",
-              "No clean, structured record of what was approved, rejected, or still pending",
-              "Getting a decision wrong has a direct, easy-to-grasp cost: real money, not just inconvenience",
-            ].map((point, i) => (
-              <li
-                key={i}
-                className="list-item-hover rounded-[12px] px-3.5 py-2.5"
-                style={{ background: "var(--surface-2)", fontSize: "0.88rem" }}
+              { label: "Model", value: "B2B Only" },
+              { label: "Customers", value: "Retail Partners" },
+              { label: "Issues", value: "Credits & Returns" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-[12px] p-3 text-center"
+                style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
               >
-                <span style={{ color: "var(--rose)", marginRight: 8, fontSize: "0.6rem", verticalAlign: "middle" }}>
-                  ●
-                </span>
-                {point}
-              </li>
+                <div className="font-bold" style={{ fontSize: "0.92rem" }}>
+                  {stat.value}
+                </div>
+                <div style={{ fontSize: "0.7rem", color: "var(--muted)", marginTop: 2 }}>
+                  {stat.label}
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
+
+          <div
+            className="rounded-[12px] px-4 py-3"
+            style={{ background: "var(--surface)", border: "1px solid var(--line)", fontSize: "0.84rem", color: "var(--muted)", lineHeight: 1.55 }}
+          >
+            <span style={{ color: "var(--amber)", marginRight: 6 }}>↗</span>
+            Partners raise issues like damaged shipments, product defects after delivery, or requests for special payment terms — all needing a consistent policy response.
+          </div>
+        </div>
+      </div>
+
+      {/* ── Row 2: Priya Persona ─────────────────────── */}
+      <div
+        className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-0 mt-5 rounded-[18px] overflow-hidden"
+        style={{ border: "1px solid var(--line)" }}
+      >
+        {/* Priya portrait + identity */}
+        <div
+          className="flex flex-col items-center justify-end p-6 gap-0 relative"
+          style={{
+            background: "linear-gradient(160deg, var(--indigo-dark) 0%, var(--indigo) 100%)",
+            minHeight: "320px",
+          }}
+        >
+          <img
+            src="/priya-persona.jpg"
+            alt="Priya — Accounts Receivable Coordinator"
+            style={{
+              width: "100%",
+              maxWidth: "210px",
+              objectFit: "contain",
+              objectPosition: "bottom",
+              borderRadius: "10px 10px 0 0",
+              marginBottom: "-24px",
+              position: "relative",
+              zIndex: 1,
+            }}
+          />
+          <div
+            className="w-full rounded-[12px] px-4 py-3 text-white text-center"
+            style={{ background: "rgba(255,255,255,0.12)", backdropFilter: "blur(8px)", position: "relative", zIndex: 2 }}
+          >
+            <div className="font-bold" style={{ fontSize: "1.05rem" }}>Priya</div>
+            <div style={{ fontSize: "0.76rem", opacity: 0.8, marginTop: 2 }}>
+              Accounts Receivable Coordinator
+            </div>
+          </div>
+        </div>
+
+        {/* Responsibilities + insight */}
+        <div className="p-6 flex flex-col gap-4" style={{ background: "var(--surface-2)" }}>
+          <div>
+            <div
+              className="uppercase font-extrabold mb-1"
+              style={{ fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--indigo)" }}
+            >
+              The Person
+            </div>
+            <p style={{ fontSize: "0.88rem", color: "var(--muted)", margin: "0 0 12px", lineHeight: 1.6 }}>
+              Priya sits at the intersection of finance and partner relations. Every complaint or request that
+              involves money lands on her desk first.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            {responsibilities.map((r) => (
+              <div
+                key={r.title}
+                className="card-hover rounded-[12px] p-3"
+                style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+              >
+                <div style={{ fontSize: "1.1rem", marginBottom: 5 }}>{r.icon}</div>
+                <div className="font-bold" style={{ fontSize: "0.88rem", marginBottom: 3 }}>
+                  {r.title}
+                </div>
+                <p className="m-0" style={{ fontSize: "0.76rem", color: "var(--muted)", lineHeight: 1.5 }}>
+                  {r.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Key insight callout */}
+          <div
+            className="rounded-[12px] px-4 py-3 flex gap-3 items-start"
+            style={{ background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.2)" }}
+          >
+            <span style={{ fontSize: "1.1rem", flexShrink: 0, marginTop: 1 }}>💡</span>
+            <p className="m-0" style={{ fontSize: "0.82rem", color: "var(--ink)", lineHeight: 1.55 }}>
+              <strong>She&apos;s the human checkpoint</strong> between &ldquo;a partner raised an issue&rdquo; and
+              &ldquo;the company took action&rdquo; — responsible for making sure policy gets applied the same
+              way every time, regardless of how busy the day is.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -315,6 +443,58 @@ export function SolutionSection() {
 
 /* ── Section 5 — Ideate ─────────────────────────────────── */
 export function IdeateSection() {
+  const rows = [
+    {
+      left: { title: "Trigger", sub: "What starts the agent running", amber: false },
+      right: {
+        main: "A refund/credit request email arrives",
+        sub: "e.g. from BrightMart, requesting a credit",
+        style: "default",
+      },
+    },
+    {
+      left: { title: "Input / Context", sub: "What information it has to work with", amber: false },
+      right: {
+        main: "Partner name, order ref, delivery date,\ndiscovery date, defect description, amount",
+        sub: "",
+        style: "default",
+      },
+    },
+    {
+      left: { title: "AI Action", sub: "What it figures out or decides", amber: false },
+      right: {
+        main: "Classify the request against policy:\nCompliant or Non-Compliant",
+        sub: "",
+        style: "default",
+      },
+    },
+    {
+      left: { title: "Tool / Action", sub: "What it does — branches here", amber: true },
+      right: {
+        main: "Always logs the request. Then branches:",
+        sub: "",
+        style: "amber",
+        branches: ["Approve", "Sign-off", "Reject"],
+      },
+    },
+    {
+      left: { title: "Human Review", sub: "Where a person checks before anything happens", amber: false },
+      right: {
+        main: "Priya reviews every drafted message",
+        sub: "before anything is sent to the partner",
+        style: "teal",
+      },
+    },
+    {
+      left: { title: "Output", sub: "The final result", amber: false },
+      right: {
+        main: "A logged record + a reviewed reply",
+        sub: "sent, or held pending partner clarification",
+        style: "default",
+      },
+    },
+  ];
+
   return (
     <section
       id="ideate"
@@ -327,18 +507,308 @@ export function IdeateSection() {
         Sketch Priya&apos;s workflow using the anatomy framework, then stress-test it with edge cases before touching Copilot.
       </Lead>
 
-      <FlowDiagram
-        nodes={[
-          { label: "Request in" },
-          { label: "Extract fields" },
-          { label: "Policy check?", type: "decision" },
-          { label: "Approve", type: "branch" },
-          { label: "Sign-off", type: "branch" },
-          { label: "Reject", type: "branch" },
-        ]}
-      />
+      {/* ── From Framework to Practice diagram ────────────── */}
+      <div
+        className="mt-5 rounded-[18px] overflow-hidden"
+        style={{ border: "1px solid var(--line)", background: "var(--surface-2)" }}
+      >
+        {/* Title bar */}
+        <div
+          className="text-center py-4 px-6"
+          style={{ borderBottom: "1px solid var(--line)", background: "var(--surface)" }}
+        >
+          <h3 className="font-bold m-0" style={{ fontSize: "1.05rem" }}>
+            From Framework to Practice
+          </h3>
+        </div>
 
-      <ul className="m-0 p-0 list-none grid gap-2.5 mt-4">
+        {/* Column headers */}
+        <div
+          className="grid px-6 pt-4 pb-2"
+          style={{ gridTemplateColumns: "1fr 36px 1fr" }}
+        >
+          <div
+            className="uppercase font-extrabold text-center"
+            style={{ fontSize: "0.7rem", letterSpacing: "0.1em", color: "var(--indigo)" }}
+          >
+            Agent Anatomy
+          </div>
+          <div />
+          <div
+            className="uppercase font-extrabold text-center"
+            style={{ fontSize: "0.7rem", letterSpacing: "0.1em", color: "#0e9f6e" }}
+          >
+            Meridian Credit Agent
+          </div>
+        </div>
+
+        {/* Rows */}
+        <div className="flex flex-col gap-3 px-6 pb-6">
+          {rows.map((row, i) => (
+            <div
+              key={i}
+              className="grid items-center"
+              style={{ gridTemplateColumns: "1fr 36px 1fr" }}
+            >
+              {/* Left pill */}
+              <div
+                className="rounded-[14px] px-5 py-3 text-center text-white"
+                style={{
+                  background: row.left.amber ? "var(--amber)" : "var(--indigo)",
+                }}
+              >
+                <div className="font-bold" style={{ fontSize: "0.95rem" }}>
+                  {row.left.title}
+                </div>
+                <div style={{ fontSize: "0.72rem", opacity: 0.8, marginTop: 2 }}>
+                  {row.left.sub}
+                </div>
+              </div>
+
+              {/* Arrow */}
+              <div
+                className="flex items-center justify-center"
+                style={{
+                  color: row.left.amber ? "var(--amber)" : "var(--muted)",
+                  fontSize: "1.1rem",
+                  fontWeight: 900,
+                }}
+              >
+                →
+              </div>
+
+              {/* Right box */}
+              <div
+                className="rounded-[14px] px-5 py-3"
+                style={{
+                  background:
+                    row.right.style === "amber"
+                      ? "rgba(245,158,11,0.07)"
+                      : row.right.style === "teal"
+                      ? "rgba(13,148,136,0.06)"
+                      : "var(--surface)",
+                  border:
+                    row.right.style === "amber"
+                      ? "2px solid rgba(245,158,11,0.4)"
+                      : row.right.style === "teal"
+                      ? "2px solid #0d9488"
+                      : "1px solid var(--line)",
+                }}
+              >
+                <div
+                  className="font-bold"
+                  style={{
+                    fontSize: "0.9rem",
+                    whiteSpace: "pre-line",
+                    color: row.right.style === "teal" ? "#0d9488" : "var(--ink)",
+                  }}
+                >
+                  {row.right.main}
+                </div>
+                {row.right.sub && (
+                  <div style={{ fontSize: "0.74rem", color: "var(--muted)", marginTop: 3 }}>
+                    {row.right.sub}
+                  </div>
+                )}
+                {row.right.branches && (
+                  <div className="flex gap-5 mt-2">
+                    {[
+                      { label: "Approve", color: "#0e9f6e" },
+                      { label: "Sign-off", color: "var(--amber)" },
+                      { label: "Reject", color: "var(--rose)" },
+                    ].map((b) => (
+                      <span
+                        key={b.label}
+                        className="font-bold"
+                        style={{ fontSize: "0.88rem", color: b.color }}
+                      >
+                        {b.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Edge cases */}
+      <div
+        className="uppercase font-extrabold mt-5 mb-2.5"
+        style={{ fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--muted)" }}
+      >
+        Edge cases to raise
+      </div>
+      <ul className="m-0 p-0 list-none grid gap-2.5">
+        {[
+          "What if the delivery date or discovery date is missing entirely?",
+          "What if the requested amount sits right at the $2,000 threshold?",
+          "What if documentation is referenced in the email but nothing is actually attached?",
+          "What if the request doesn't include an order reference at all?",
+        ].map((q, i) => (
+          <li
+            key={i}
+            className="list-item-hover rounded-[12px] px-3.5 py-3"
+            style={{ background: "var(--surface-2)", fontSize: "0.92rem" }}
+          >
+            <span style={{ color: "var(--indigo)", marginRight: 10, fontWeight: 900 }}>→</span>
+            {q}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+
+      {/* ── Visual agent diagram ──────────────────────────── */}
+      <div
+        className="mt-5 rounded-[18px] p-5 overflow-x-auto"
+        style={{ background: "var(--surface-2)", border: "1px solid var(--line)" }}
+      >
+        <div
+          className="uppercase font-extrabold mb-4"
+          style={{ fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--indigo)" }}
+        >
+          Agent workflow diagram
+        </div>
+
+        {/* Top linear flow */}
+        <div className="flex items-center gap-0 mb-5 flex-wrap">
+          {[
+            { label: "Email arrives", sub: "Trigger", color: "var(--surface)", border: "1px solid var(--line)", text: "var(--ink)" },
+            null,
+            { label: "Extract details", sub: "Input / Context", color: "var(--surface)", border: "1px solid var(--line)", text: "var(--ink)" },
+            null,
+            { label: "Check vs. policy", sub: "AI Action", color: "var(--indigo)", border: "none", text: "#fff" },
+          ].map((node, i) =>
+            node === null ? (
+              <div key={i} style={{ color: "var(--muted)", fontWeight: 900, fontSize: "1.1rem", padding: "0 6px" }}>→</div>
+            ) : (
+              <div
+                key={i}
+                className="rounded-[12px] px-4 py-2.5 text-center"
+                style={{
+                  background: node.color,
+                  border: node.border,
+                  color: node.text,
+                  minWidth: "130px",
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>{node.label}</div>
+                <div style={{ fontSize: "0.68rem", opacity: 0.7, marginTop: 2 }}>{node.sub}</div>
+              </div>
+            )
+          )}
+        </div>
+
+        {/* Branch connector line */}
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>
+          <div style={{ width: "2px", height: "20px", background: "var(--line)" }} />
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginBottom: 4,
+          }}
+        >
+          <div
+            style={{
+              width: "66%",
+              height: "2px",
+              background: "var(--line)",
+              position: "relative",
+            }}
+          />
+        </div>
+
+        {/* Three outcome branches */}
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            {
+              condition: "Under $2,000",
+              conditionColor: "var(--muted)",
+              title: "Approve",
+              sub: "Tool / Action",
+              desc: "Direct approval drafted for the partner.",
+              bg: "#0e9f6e22",
+              border: "2px solid #0e9f6e",
+              badge: "#0e9f6e",
+              badgeText: "✓ Approve",
+            },
+            {
+              condition: "$2,000 or more",
+              conditionColor: "var(--muted)",
+              title: "Sign-off",
+              sub: "Tool / Action",
+              desc: "Acknowledgment to partner + route to Finance Manager.",
+              bg: "rgba(245,158,11,0.1)",
+              border: "2px solid var(--amber)",
+              badge: "var(--amber)",
+              badgeText: "⟳ Escalate",
+            },
+            {
+              condition: "Outside policy",
+              conditionColor: "var(--muted)",
+              title: "Reject",
+              sub: "Tool / Action",
+              desc: "Clear rejection drafted with escalation option noted.",
+              bg: "rgba(239,68,68,0.08)",
+              border: "2px solid var(--rose)",
+              badge: "var(--rose)",
+              badgeText: "✕ Reject",
+            },
+          ].map((branch) => (
+            <div
+              key={branch.title}
+              className="rounded-[14px] p-4 flex flex-col gap-2"
+              style={{ background: branch.bg, border: branch.border }}
+            >
+              <div style={{ fontSize: "0.7rem", color: "var(--muted)", fontStyle: "italic" }}>
+                {branch.condition}
+              </div>
+              <div>
+                <span
+                  className="inline-block text-white font-bold rounded-full px-2.5 py-0.5 mb-1.5"
+                  style={{ fontSize: "0.72rem", background: branch.badge }}
+                >
+                  {branch.badgeText}
+                </span>
+                <div className="font-bold" style={{ fontSize: "0.95rem" }}>{branch.title}</div>
+                <div style={{ fontSize: "0.68rem", color: "var(--muted)", marginBottom: 4 }}>{branch.sub}</div>
+              </div>
+              <p className="m-0" style={{ fontSize: "0.78rem", color: "var(--muted)", lineHeight: 1.5 }}>
+                {branch.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Human review footer */}
+        <div
+          className="mt-4 rounded-[12px] px-4 py-3 flex items-center gap-3"
+          style={{ background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.2)" }}
+        >
+          <span style={{ fontSize: "1.1rem" }}>👤</span>
+          <div>
+            <span className="font-bold" style={{ fontSize: "0.85rem" }}>Human Review — </span>
+            <span style={{ fontSize: "0.83rem", color: "var(--muted)" }}>
+              Every draft reviewed by Priya before anything is sent. Nothing is automatic.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Edge cases */}
+      <div
+        className="uppercase font-extrabold mt-5 mb-2.5"
+        style={{ fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--muted)" }}
+      >
+        Edge cases to raise
+      </div>
+      <ul className="m-0 p-0 list-none grid gap-2.5">
         {[
           "What if the delivery date or discovery date is missing entirely?",
           "What if the requested amount sits right at the $2,000 threshold?",

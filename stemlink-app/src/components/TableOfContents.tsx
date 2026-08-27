@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const tocLinks = [
+export type TocLink = { href: string; label: string };
+
+const defaultTocLinks: TocLink[] = [
   { href: "#anatomy", label: "1. Agent anatomy" },
   { href: "#method", label: "2. Our method" },
   { href: "#company", label: "3. Meridian & Priya" },
@@ -15,11 +17,17 @@ const tocLinks = [
   { href: "#questions", label: "10. Stay in touch" },
 ];
 
-export default function TableOfContents() {
-  const [active, setActive] = useState("anatomy");
+export default function TableOfContents({
+  links = defaultTocLinks,
+  label = "Session flow",
+}: {
+  links?: TocLink[];
+  label?: string;
+}) {
+  const [active, setActive] = useState(links[0]?.href.slice(1) ?? "");
 
   useEffect(() => {
-    const ids = tocLinks.map((l) => l.href.slice(1));
+    const ids = links.map((l) => l.href.slice(1));
     const observers: IntersectionObserver[] = [];
 
     ids.forEach((id) => {
@@ -35,7 +43,7 @@ export default function TableOfContents() {
       observers.push(obs);
     });
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [links]);
 
   return (
     <nav
@@ -48,15 +56,14 @@ export default function TableOfContents() {
         boxShadow: "var(--shadow)",
       }}
     >
-      {/* Mobile/tablet: 3-column grid. Desktop: vertical list */}
       <p
         className="text-xs uppercase font-extrabold mb-2"
         style={{ color: "var(--muted)", letterSpacing: "0.1em", margin: "0 0 8px" }}
       >
-        Session flow
+        {label}
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
-        {tocLinks.map(({ href, label }) => {
+        {links.map(({ href, label: itemLabel }) => {
           const id = href.slice(1);
           const isActive = active === id;
           return (
@@ -84,7 +91,7 @@ export default function TableOfContents() {
                     "transparent";
               }}
             >
-              {label}
+              {itemLabel}
             </a>
           );
         })}

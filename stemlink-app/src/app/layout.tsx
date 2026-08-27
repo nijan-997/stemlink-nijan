@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Workflow Agents — Session Guide",
+  title: "STEM Link — Session Guides",
   description:
-    "Workflow Agents — session guide. Agent anatomy, build method, Meridian Home Goods case study, build prompt, and test emails.",
+    "STEM Link AI Foundations session guides. Business Track workflow agents and Creative Track front-desk automation.",
 };
 
 export default function RootLayout({

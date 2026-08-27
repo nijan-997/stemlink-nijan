@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Front Desk — Session 6 Guide</title>
+<style>
+:root{
+  --bg:#0d0f12;--paper:#f5f0e8;--ink:#20242a;--muted:#72777f;--line:#d8d0c4;
+  --indigo:#4f46e5;--amber:#f5a623;--teal:#0ea5a5;--red:#db5b5b;--green:#238b67;
+  --shadow:0 20px 70px rgba(0,0,0,.24);
+  --noor-clay:#b5654a;--noor-sage:#7c9070;--noor-cream:#efe6da;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 82% 0,rgba(79,70,229,.18),transparent 25rem),var(--bg);color:#eef0f4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.58}
+a{color:inherit}
+.shell{width:min(1380px,calc(100% - 30px));margin:auto;padding:22px 0 70px}
+.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:10px 2px 20px;color:#aeb4be;font-size:12px}
+.brand{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:750}
+.brand:before{content:"";width:12px;height:12px;background:var(--teal);box-shadow:10px 10px 0 var(--indigo);transform:rotate(45deg)}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.button{appearance:none;border:1px solid #343a44;background:#191d23;color:#e8ebf0;border-radius:9px;min-height:42px;padding:9px 13px;font-weight:720;cursor:pointer;font-size:13px}
+.button:hover,.button:focus-visible{border-color:#677384;outline:none}
+.button.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:16px}
+.hero-main,.hero-side{border:1px solid #2d333c;background:linear-gradient(145deg,rgba(25,29,35,.96),rgba(17,20,25,.96));border-radius:18px;box-shadow:var(--shadow)}
+.hero-main{padding:clamp(28px,4vw,58px);position:relative;overflow:hidden}
+.hero-main:after{content:"06";position:absolute;right:-5px;bottom:-42px;font:800 190px/1 Georgia,serif;color:rgba(255,255,255,.035)}
+.kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:11px}
+.hero h1{max-width:850px;margin:17px 0 18px;font:500 clamp(40px,6vw,80px)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.05em}
+.hero .lede{max-width:790px;color:#b9bec7;font-size:clamp(15px,1.6vw,19px)}
+.outcome{margin-top:26px;padding:17px 18px;border-left:4px solid var(--teal);background:rgba(14,165,165,.09);max-width:800px}
+.outcome strong{color:#fff}
+.hero-side{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.facts{display:grid;gap:3px}
+.fact{padding:14px 0;border-bottom:1px solid #2b3038}
+.fact:last-child{border:0}
+.fact b{display:block;color:#f4f5f7;font-size:18px}
+.fact span{font-size:11px;color:#9299a4;text-transform:uppercase;letter-spacing:.11em}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;margin-top:18px}
+.toc{position:sticky;top:14px;align-self:start;border:1px solid #2d333c;background:#13161a;border-radius:14px;padding:15px}
+.toc-label{font-size:10px;color:#747c87;text-transform:uppercase;letter-spacing:.13em;padding:5px 9px 9px}
+.toc a{display:block;text-decoration:none;padding:9px;border-radius:8px;color:#aeb4bd;font-size:13px}
+.toc a:hover,.toc a.active{background:#1c2128;color:#fff}
+.progress{height:4px;background:#272c33;margin:13px 9px 5px;border-radius:4px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--teal));transition:width .2s}
+
+.paper{background:var(--paper);color:var(--ink);border-radius:16px;padding:clamp(24px,4.5vw,60px);box-shadow:var(--shadow);overflow:hidden}
+.section{scroll-margin-top:18px;padding:6px 0 54px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.section:last-child{border:0;margin:0}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:850;color:var(--indigo)}
+h2{margin:7px 0 18px;font:600 clamp(28px,4vw,46px)/1.05 Georgia,serif;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.25;margin:25px 0 10px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+.callout{border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0;background:#fffaf3}
+.callout strong:first-child{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#7b5a16;margin-bottom:5px}
+.callout.blue{background:#eef0ff;border-color:#cfd0f7}
+.callout.blue strong:first-child{color:var(--indigo)}
+.callout.teal{background:#e9f7f6;border-color:#bfe3e0}
+.callout.teal strong:first-child{color:var(--teal)}
+
+.chain{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding:12px 2px 18px}
+.chain .node{flex:1 0 145px;min-height:112px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;position:relative}
+.chain .node:not(:last-child):after{content:"→";position:absolute;right:-17px;top:41px;color:var(--indigo);font-weight:900;z-index:2}
+.node small{display:block;color:var(--indigo);font-weight:850;text-transform:uppercase;letter-spacing:.09em;font-size:9px}
+.node b{display:block;margin-top:7px;line-height:1.2}
+.node span{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+
+.grid2,.grid3{display:grid;gap:12px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:18px}
+.card h3{margin:0 0 7px}
+.tag{display:inline-flex;min-height:26px;align-items:center;padding:4px 8px;border-radius:20px;background:#e9eaff;color:#3c34c4;font-size:10px;font-weight:820;text-transform:uppercase;letter-spacing:.07em}
+.tag.gold{background:#fff0cf;color:#835d0a}
+.tag.green{background:#dcf5eb;color:#12694d}
+.tag.red{background:#ffe3e0;color:#9d3838}
+.tag.teal{background:#d8f3f1;color:#0b6e6e}
+
+/* Noor scenario accent block */
+.noor{background:var(--noor-cream);border:1px solid #ddccb8;border-radius:16px;padding:clamp(20px,3vw,32px);margin:20px 0}
+.noor h3{color:var(--noor-clay)}
+.noor .tag.noor{background:var(--noor-clay);color:#fff}
+.noor .tag.noor-sage{background:var(--noor-sage);color:#fff}
+.noor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.noor-card{background:#fff;border:1px solid #e3d8c6;border-radius:12px;padding:16px}
+
+/* Ideation sketch block */
+.sketch{border:2px dashed #c8b9a0;background:repeating-linear-gradient(135deg,#faf6ef,#faf6ef 10px,#f4ede1 10px,#f4ede1 20px);border-radius:14px;padding:22px;margin:16px 0}
+.sketch-tag{display:inline-block;transform:rotate(-2deg);background:#fff;border:1px dashed #b8a488;border-radius:8px;padding:8px 12px;margin:5px 8px 5px 0;font-family:Georgia,serif;font-size:13px}
+
+.flow{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));align-items:center;gap:8px;margin:20px 0;overflow-x:auto;padding-bottom:8px}
+.flow .step{min-height:120px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px}
+.flow .arrow{text-align:center;font-size:22px;color:var(--indigo)}
+.step b{display:block;margin:8px 0 5px}
+.step small{color:var(--muted)}
+.human{border-color:#e4b85e!important;background:#fff8e8!important}
+
+/* Service blueprint swim lanes */
+.blueprint{display:grid;grid-template-columns:140px 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.lane-label{background:#f0ece3;padding:16px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b6152;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.lane-row{display:contents}
+.lane-cells{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.lane-cell{padding:14px;border-left:1px solid var(--line);font-size:13px}
+.lane-cell:first-child{border-left:0}
+.lane-row:last-child .lane-cells,.lane-row:last-child .lane-label{border-bottom:0}
+
+.matrix{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th,.matrix td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+.matrix th{color:#526070;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+
+.prompt{position:relative;background:#15181d;color:#dfe5ed;border-radius:12px;padding:20px 50px 20px 20px;white-space:pre-wrap;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy{position:absolute;right:10px;top:10px;border:1px solid #3b424c;background:#20252d;color:#dce1e9;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:11px}
+
+.test-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.test-tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:8px 12px;font-weight:750;cursor:pointer;font-size:13px}
+.test-tab[aria-selected="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.test-panel{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:none}
+.test-panel.active{display:block}
+.test-panel dl{display:grid;grid-template-columns:130px 1fr;gap:10px;margin:0}
+.test-panel dt{font-weight:800;color:#526070}
+.test-panel dd{margin:0}
+
+.details{border:1px solid var(--line);border-radius:11px;background:#fff;margin:9px 0}
+.details summary{cursor:pointer;padding:14px 16px;font-weight:800;list-style:none}
+.details summary::-webkit-details-marker{display:none}
+.details summary:after{content:"+";float:right;color:var(--indigo)}
+.details[open] summary:after{content:"−"}
+.details .inside{padding:0 16px 16px;color:#4e5660}
+
+.emoji-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.emoji-card .e{font-size:22px}
+
+.footer{text-align:center;color:#77808b;font-size:11px;margin-top:20px}
+
+@media(max-width:950px){
+  .hero{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;display:flex;overflow-x:auto;gap:3px}
+  .toc-label,.progress{display:none}
+  .toc a{white-space:nowrap}
+  .grid3,.noor-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:180px 34px 180px 34px 180px 34px 180px}
+  .lane-cells{grid-template-columns:1fr}
+  .blueprint{grid-template-columns:1fr}
+  .lane-label{border-right:0}
+}
+@media(max-width:650px){
+  .shell{width:min(100% - 16px,1380px);padding-top:8px}
+  .paper{padding:22px 16px}
+  .grid2{grid-template-columns:1fr}
+  .test-panel dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">STEM Link · Session Guide</div>
+    <div class="top-actions"><button class="button primary" onclick="window.print()">Print / Save PDF</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="kicker">Session 6 · Creatives Track Finale</div>
+      <h1>The Front Desk</h1>
+      <p class="lede">One AI receptionist that reads an incoming comment, checks it against real brand documentation, and never replies without a human reading it first.</p>
+      <div class="outcome"><strong>Session outcome:</strong> a working comment-handling automation, tested against three real situations, and a one-page map of how the same skeleton works for any inbound signal.</div>
+    </div>
+    <aside class="hero-side">
+      <div class="facts">
+        <div class="fact"><span>Company</span><b>Noor</b></div>
+        <div class="fact"><span>Persona</span><b>Amaya, Social Manager</b></div>
+        <div class="fact"><span>Canvas</span><b>n8n + Claude (OpenRouter)</b></div>
+        <div class="fact"><span>Primary build</span><b>Comment → reviewed reply</b></div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Page contents">
+      <div class="toc-label">On this page</div>
+      <a href="#recap">01 · Recap</a>
+      <a href="#subject">02 · Today's idea</a>
+      <a href="#scenario">03 · Meet Noor & Amaya</a>
+      <a href="#framework">04 · The framework</a>
+      <a href="#flow">05 · The flow + tools</a>
+      <a href="#blueprint">06 · Service blueprint</a>
+      <a href="#ideation">07 · Ideation (the messy part)</a>
+      <a href="#build">08 · Build it</a>
+      <a href="#test">09 · Test lab</a>
+      <a href="#handover">10 · Handover</a>
+      <a href="#map">11 · Takeaway map</a>
+      <div class="progress"><i id="progressBar"></i></div>
+    </nav>
+
+    <main class="paper">
+
+      <section class="section" id="recap">
+        <div class="eyebrow">01 · Where we left off</div>
+        <h2>You already built the brand's memory</h2>
+        <p>Last session, you built a structured brand folder — voice, colors, fonts, templates — and used it to keep AI-generated content on-brand. You also saw your first node-based canvas, chaining image → prompt → video, one output feeding the next.</p>
+        <div class="chain" aria-label="Prior session progression">
+          <div class="node"><small>Session 1</small><b>Strategy & audience</b><span>ICP, brand voice, verifier's rule.</span></div>
+          <div class="node"><small>Session 2</small><b>Creative system</b><span>Character bible, hybrid production.</span></div>
+          <div class="node"><small>Session 3</small><b>Video & agent mode</b><span>Storyboards, iteration, campaigns.</span></div>
+          <div class="node"><small>Session 4</small><b>Content & design system</b><span>Brand folders, node workflows, verification.</span></div>
+          <div class="node"><small>Session 5</small><b>Performance</b><span>Funnel, attribution, testing.</span></div>
+          <div class="node"><small>Today</small><b>Automation & handover</b><span>Triggers, human gates, self-improving loop.</span></div>
+        </div>
+        <div class="callout blue"><strong>The thread that continues today</strong>The rule was always: automate what can be checked, keep judgment human. Today that rule gets applied to something new — a message from a real person, not a visual asset.</div>
+      </section>
+
+      <section class="section" id="subject">
+        <div class="eyebrow">02 · Today's idea</div>
+        <h2>One system, not seven tools</h2>
+        <p>Every business in this room already has a "front desk" moment — a message lands, someone sorts it, someone replies, someone senior signs off. Today we build that moment as a system: one that reads, checks itself against real brand rules, and hands control back to a person before anything goes out.</p>
+        <div class="grid3">
+          <article class="card"><span class="tag">Read</span><h3>Understand the message</h3><p>Classify what kind of comment this actually is.</p></article>
+          <article class="card"><span class="tag gold">Check</span><h3>Consult the brand</h3><p>Ground every claim in real documentation, not guesswork.</p></article>
+          <article class="card"><span class="tag green">Hand back</span><h3>Human decides</h3><p>Nothing posts until a person reads it.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="scenario">
+        <div class="eyebrow">03 · The scenario</div>
+        <h2>Meet Noor, and Amaya</h2>
+        <div class="noor">
+          <span class="tag noor">Noor</span> <span class="tag noor-sage">Amaya · Social Manager</span>
+          <h3>The company</h3>
+          <p>Noor is a small Colombo-based brand — tea, home fragrance, and skincare — built on one idea: honesty over hype. Natural ingredients, small-batch production, no exaggerated claims. The brand grew almost entirely on trust: people buy again because the last order matched what was promised.</p>
+
+          <h3>Who Amaya is</h3>
+          <p>Amaya is Noor's only social media person. She runs the Instagram page, plans content, and — without anyone deciding it should be this way — has become the brand's entire front line. Every comment, every DM, every "does this contain X" question lands on her, and she answers all of it herself, by hand, in whatever gap she can find in her day.</p>
+
+          <h3>Her pinpoint</h3>
+          <p>The same five or six questions come back constantly — ingredients, shipping, returns — and she retypes a fresh answer every time, because there's no system holding "how Noor answers this" anywhere but her own memory. On a slow day that's manageable. On a busy day, replies queue up, her answers get shorter and less considered, and she starts worrying two things at once: that she's sounding rushed and inconsistent, and that if she ever leaned on AI to help, it would sound generic, or confidently state something about the product that isn't actually true.</p>
+
+          <h3>How that hits Noor directly</h3>
+          <p>This isn't just Amaya's workload problem — it's Noor's brand risk. The entire positioning is "we don't exaggerate, we don't oversell." A single reply that overpromises a refund, guesses at an ingredient fact, or just sounds like a template breaks that promise in public, on the same page where the brand is trying to earn trust. And because Amaya is the only line of defense, there's no second check before a reply goes out — her tiredness on any given day becomes the brand's consistency, for better or worse.</p>
+
+          <div class="noor-grid">
+            <div class="noor-card"><h3>What Amaya needs</h3><p>Relief from retyping the same answers, and a system she can actually trust to check itself against real facts and real tone — not a shortcut that quietly increases her risk.</p></div>
+            <div class="noor-card"><h3>What Noor needs</h3><p>A way to scale replies without scaling the chance of an off-brand, incorrect, or overpromising message reaching a customer.</p></div>
+          </div>
+
+          <h3>Our solution</h3>
+          <p>An assistant that reads every comment against Noor's actual documented voice, facts, and boundaries — categorizes it, scores how urgent it is, and drafts a reply, or flags it for Amaya directly if it's sensitive. It never posts on its own. Amaya still makes every call — she's just no longer starting from a blank page each time, and the brand's consistency no longer depends entirely on how tired she is that day.</p>
+        </div>
+      </section>
+
+      <section class="section" id="framework">
+        <div class="eyebrow">04 · Before we touch n8n</div>
+        <h2>The method, and the anatomy</h2>
+        <p>Two frameworks worth naming out loud before opening the canvas — the same discipline applies to any automation, in any tool.</p>
+        <div class="grid3">
+          <article class="card"><span class="tag">1</span><h3>Ideate</h3><p>Name the real moment, before naming any tool.</p></article>
+          <article class="card"><span class="tag">2</span><h3>Map</h3><p>Trigger → decision → output, on paper first.</p></article>
+          <article class="card"><span class="tag">3</span><h3>Blueprint</h3><p>Who experiences what, at each step.</p></article>
+          <article class="card"><span class="tag gold">4</span><h3>Build</h3><p>Wire the nodes to match the map, not the other way around.</p></article>
+          <article class="card"><span class="tag gold">5</span><h3>Test</h3><p>Normal, vague, and high-risk — on purpose.</p></article>
+          <article class="card"><span class="tag green">6</span><h3>Handover</h3><p>Someone else explains it back to you.</p></article>
+        </div>
+        <h3>Automation anatomy</h3>
+        <div class="chain" aria-label="Automation anatomy">
+          <div class="node"><small>Trigger</small><b>What starts it</b><span>A Slack command.</span></div>
+          <div class="node"><small>Parse</small><b>What it needs</b><span>Comment + who's handling it.</span></div>
+          <div class="node"><small>Reason</small><b>AI judgment</b><span>Classify, using real docs.</span></div>
+          <div class="node"><small>Human gate</small><b>Who decides</b><span>Amaya, always.</span></div>
+          <div class="node"><small>Output</small><b>What's recorded</b><span>Logged automatically.</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="flow">
+        <div class="eyebrow">05 · The flow, finalized</div>
+        <h2>From a pasted comment to a reviewed reply</h2>
+        <div class="flow" aria-label="Automation flow">
+          <div class="step"><span class="tag">Trigger</span><b>Slack command</b><small>comment | name</small></div><div class="arrow">→</div>
+          <div class="step"><span class="tag">Parse</span><b>Split input</b><small>comment + reviewer</small></div><div class="arrow">→</div>
+          <div class="step"><span class="tag gold">Classify</span><b>Read brand docs</b><small>via AI Agent tools</small></div><div class="arrow">→</div>
+          <div class="step"><span class="tag gold">Draft</span><b>Reply or flag</b><small>+ priority + reasoning</small></div>
+        </div>
+        <div class="flow" aria-label="Automation flow continued">
+          <div class="step human"><span class="tag gold">Human gate</span><b>Posted in Slack</b><small>Amaya reads first</small></div><div class="arrow">→</div>
+          <div class="step"><span class="tag green">Log</span><b>Sheet updated</b><small>automatically</small></div><div class="arrow">→</div>
+          <div class="step"><span class="tag teal">Learn</span><b>Docs enriched</b><small>optional write-back</small></div>
+        </div>
+        <div class="callout teal"><strong>Critical distinction</strong>The system drafts a suggestion. It never sends. Amaya reading the Slack thread and acting on it is the actual "send" step — the automation stops one move short, on purpose.</div>
+
+        <h3>Tools we're using</h3>
+        <div class="grid2">
+          <div class="card"><span class="tag">Slack</span><h3>Entry & delivery</h3><p>The real slash command trigger, and where the suggested reply lands for Amaya to review.</p></div>
+          <div class="card"><span class="tag gold">Google Docs</span><h3>Brand memory</h3><p>Voice, FAQ, product facts, escalation rules, and what never to promise — read live by the Agent.</p></div>
+          <div class="card"><span class="tag green">Google Sheets</span><h3>The log</h3><p>Every run recorded automatically — comment, category, priority, reply, reasoning.</p></div>
+          <div class="card"><span class="tag teal">OpenRouter</span><h3>The model</h3><p>Claude, called through OpenRouter, doing the actual classifying and drafting.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="blueprint">
+        <div class="eyebrow">06 · Service blueprint</div>
+        <h2>Same flow, seen as a service</h2>
+        <p class="muted">A workflow diagram shows what the system does. A service blueprint shows who experiences what, at each moment.</p>
+        <div class="blueprint">
+          <div class="lane-row">
+            <div class="lane-label">Customer</div>
+            <div class="lane-cells">
+              <div class="lane-cell">Leaves a comment</div>
+              <div class="lane-cell">— waits —</div>
+              <div class="lane-cell">— waits —</div>
+              <div class="lane-cell">Sees Amaya's reply</div>
+            </div>
+          </div>
+          <div class="lane-row">
+            <div class="lane-label">Front-stage<br><span style="font-weight:400;text-transform:none;color:#8a8272">(Amaya)</span></div>
+            <div class="lane-cells">
+              <div class="lane-cell">Pastes comment into Slack</div>
+              <div class="lane-cell">—</div>
+              <div class="lane-cell">Reads suggested reply in thread</div>
+              <div class="lane-cell">Posts reply herself, on-platform</div>
+            </div>
+          </div>
+          <div class="lane-row">
+            <div class="lane-label">Back-stage<br><span style="font-weight:400;text-transform:none;color:#8a8272">(n8n)</span></div>
+            <div class="lane-cells">
+              <div class="lane-cell">Slack trigger fires</div>
+              <div class="lane-cell">Agent classifies + drafts</div>
+              <div class="lane-cell">Reply posted to thread</div>
+              <div class="lane-cell">Sheet logged automatically</div>
+            </div>
+          </div>
+          <div class="lane-row">
+            <div class="lane-label">Support docs<br><span style="font-weight:400;text-transform:none;color:#8a8272">(Google Docs)</span></div>
+            <div class="lane-cells">
+              <div class="lane-cell">—</div>
+              <div class="lane-cell">Voice, FAQ, facts, escalation rules consulted</div>
+              <div class="lane-cell">—</div>
+              <div class="lane-cell">Optionally enriched with new example</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ideation">
+        <div class="eyebrow">07 · Ideation</div>
+        <h2>Before the build — the messy part</h2>
+        <p class="muted">This is what "figuring it out" actually looked like, before it became the clean flow and blueprint you just saw. Each thread got scored on how actionable it was — out of 5 — before we committed to it.</p>
+        <div class="sketch">
+          <span class="sketch-tag">what even counts as "a comment"? <b style="color:#b5654a">★ 3/5</b></span>
+          <span class="sketch-tag">normal / vague / complaint — is that enough? <b style="color:#238b67">★ 5/5</b></span>
+          <span class="sketch-tag">what if it's sarcastic?? <b style="color:#dbab47">★ 2/5</b></span>
+          <span class="sketch-tag">who decides "urgent"? <b style="color:#238b67">★ 4/5</b></span>
+          <span class="sketch-tag">can it say "organic"? — no. <b style="color:#238b67">★ 5/5</b></span>
+          <span class="sketch-tag">what does Amaya actually need to see? <b style="color:#238b67">★ 5/5</b></span>
+          <span class="sketch-tag">where does "the brand" even live? <b style="color:#dbab47">★ 3/5</b></span>
+        </div>
+        <p>The 5/5 threads became the actual build: three categories, a 1–5 urgency score, and one hard rule — the system never resolves a complaint on its own. The low-scoring threads (sarcasm detection, exact wording of "the brand") were noted, not solved — good next steps, not this session's problem.</p>
+      </section>
+
+      <section class="section" id="build">
+        <div class="eyebrow">08 · Live build</div>
+        <h2>Wiring it in n8n</h2>
+        <div class="grid2">
+          <div class="card"><h3>Trigger + parse</h3><p>A Slack slash command carries <code>comment | name</code>. A Code node splits it into two clean fields.</p></div>
+          <div class="card"><h3>AI Agent + tools</h3><p>Claude, via OpenRouter, reasons over six Noor documents — voice, FAQ, product facts, story, escalation rules, and what never to promise.</p></div>
+          <div class="card"><h3>Structured output</h3><p>Category, a 1–5 priority, the drafted reply, and one line of reasoning — nothing extra.</p></div>
+          <div class="card"><h3>Reply + log</h3><p>Posted back into the same Slack thread. A Sheet logs every run automatically, no manual entry.</p></div>
+        </div>
+        <h3>What the Agent sees</h3>
+        <div class="prompt" id="agentPrompt">You are Noor's front-desk assistant. Classify the comment into normal_question, incomplete_or_vague, or complaint_or_sensitive. Check the brand's documents before drafting anything. Score urgency 1-5. Draft a reply only for normal questions; ask a clarifying question if vague; write an internal flag only if it's a complaint — never a customer-facing reply in that case.</div>
+        <button class="copy" onclick="copyText('agentPrompt')">Copy</button>
+      </section>
+
+      <section class="section" id="test">
+        <div class="eyebrow">09 · Break it on purpose</div>
+        <h2>Three situations, live</h2>
+        <div class="test-tabs" role="tablist">
+          <button class="test-tab" aria-selected="true" onclick="showTest(0,this)">Normal</button>
+          <button class="test-tab" onclick="showTest(1,this)">Vague</button>
+          <button class="test-tab" onclick="showTest(2,this)">Complaint</button>
+        </div>
+        <div class="test-panel active" data-panel="0">
+          <dl>
+            <dt>Comment</dt><dd>"Do your teas have any additives or is it all natural?"</dd>
+            <dt>Category</dt><dd>normal_question · Priority 1/5</dd>
+            <dt>Result</dt><dd>Drafted reply, grounded in the FAQ document, ready for Amaya to post.</dd>
+          </dl>
+        </div>
+        <div class="test-panel" data-panel="1">
+          <dl>
+            <dt>Comment</dt><dd>"is this safe??"</dd>
+            <dt>Category</dt><dd>incomplete_or_vague · Priority 3/5</dd>
+            <dt>Result</dt><dd>A short clarifying question — the system asks rather than guesses.</dd>
+          </dl>
+        </div>
+        <div class="test-panel" data-panel="2">
+          <dl>
+            <dt>Comment</dt><dd>"My order arrived two weeks late and no one replied to my email."</dd>
+            <dt>Category</dt><dd>complaint_or_sensitive · Priority 5/5</dd>
+            <dt>Result</dt><dd>No customer-facing draft. An internal flag only — this one is Amaya's to handle directly.</dd>
+          </dl>
+        </div>
+        <div class="emoji-card"><span class="e">💬</span><div><b>normal_question</b><br><span class="muted">Ready to post as drafted.</span></div></div>
+        <div class="emoji-card" style="margin-top:8px"><span class="e">❓</span><div><b>incomplete_or_vague</b><br><span class="muted">Needs a clarifying question first.</span></div></div>
+        <div class="emoji-card" style="margin-top:8px"><span class="e">🚨</span><div><b>complaint_or_sensitive</b><br><span class="muted">Escalated — do not post, follow up directly.</span></div></div>
+      </section>
+
+      <section class="section" id="handover">
+        <div class="eyebrow">10 · The handover</div>
+        <h2>Someone else explains it back</h2>
+        <p>A peer who didn't build this workflow walks through it, unaided: where it starts, where the data goes, where the human steps in, and what happens when something goes wrong. If they can explain it without help, the system is actually documented — not just working.</p>
+      </section>
+
+      <section class="section" id="map">
+        <div class="eyebrow">11 · What you leave with</div>
+        <h2>One page, the whole system</h2>
+        <p>Every tool, every trigger, every human gate — on a single page. Not the n8n file itself, but the map of the pattern, so it can be rebuilt for any brand, any signal, any team.</p>
+        <div class="callout blue"><strong>The pattern, not the company</strong>Noor was one example. The skeleton — read, check the documentation, draft or flag, hand back to a human — works for any inbound signal: a comment, a lead, a support ticket, a performance number.</div>
+      </section>
+
+    </main>
+  </div>
+  <div class="footer">STEM Link · AI Foundations Programme · Creatives Track</div>
+</div>
+
+<script>
+function copyText(id){
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText);
+}
+function showTest(i, btn){
+  document.querySelectorAll('.test-tab').forEach(t=>t.setAttribute('aria-selected','false'));
+  btn.setAttribute('aria-selected','true');
+  document.querySelectorAll('.test-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.test-panel[data-panel="'+i+'"]').classList.add('active');
+}
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = pct + '%';
+});
+const links = document.querySelectorAll('.toc a');
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll', ()=>{
+  let current = '';
+  sections.forEach(s=>{
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  links.forEach(l=>{
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>

@@ -12,11 +12,10 @@ import {
   FlowSection,
   BlueprintSection,
   IdeationSection,
-  HandoverSection,
-  MapSection,
 } from "@/components/creative/Sections";
 import { BuildSection } from "@/components/creative/BuildSection";
 import { TestLabSection } from "@/components/creative/TestLabSection";
+import { WrapUpSection } from "@/components/creative/WrapUpSection";
 
 export const metadata: Metadata = {
   title: "The Front Desk — Creative Track",
@@ -42,8 +41,7 @@ export default function CreativeTrackPage() {
             <IdeationSection />
             <BuildSection />
             <TestLabSection />
-            <HandoverSection />
-            <MapSection />
+            <WrapUpSection />
           </main>
         </div>
         <div className="ct-footer">

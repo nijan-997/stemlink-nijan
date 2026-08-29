@@ -525,36 +525,3 @@ export function IdeationSection() {
   );
 }
 
-export function HandoverSection() {
-  return (
-    <section className="ct-section" id="handover">
-      <div className="ct-eyebrow">10 · The handover</div>
-      <h2>Someone else explains it back</h2>
-      <p>
-        A peer who didn&apos;t build this workflow walks through it, unaided:
-        where it starts, where the data goes, where the human steps in, and what
-        happens when something goes wrong. If they can explain it without help,
-        the system is actually documented — not just working.
-      </p>
-    </section>
-  );
-}
-
-export function MapSection() {
-  return (
-    <section className="ct-section" id="map">
-      <div className="ct-eyebrow">11 · What you leave with</div>
-      <h2>One page, the whole system</h2>
-      <p>
-        Every tool, every trigger, every human gate — on a single page. Not the
-        n8n file itself, but the map of the pattern, so it can be rebuilt for
-        any brand, any signal, any team.
-      </p>
-      <Callout title="The pattern, not the company" tone="blue">
-        Noor was one example. The skeleton — read, check the documentation,
-        draft or flag, hand back to a human — works for any inbound signal: a
-        comment, a lead, a support ticket, a performance number.
-      </Callout>
-    </section>
-  );
-}

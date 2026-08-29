@@ -12,8 +12,7 @@ const tocLinks = [
   { href: "#ideation", label: "07 · Ideation" },
   { href: "#build", label: "08 · Build it" },
   { href: "#test", label: "09 · Test lab" },
-  { href: "#handover", label: "10 · Handover" },
-  { href: "#map", label: "11 · Takeaway map" },
+  { href: "#questions", label: "10 · Stay in touch" },
 ];
 
 export default function CreativeTableOfContents() {

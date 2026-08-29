@@ -475,51 +475,52 @@ export function BlueprintSection() {
 }
 
 export function IdeationSection() {
+  const comments = [
+    { text: "Love this tea 😍 just ordered again.", score: 1 },
+    { text: "Do your teas have any additives or is it all natural?", score: 2 },
+    { text: "is this safe??", score: 3 },
+    { text: "Does the body oil contain nuts? My kid is allergic.", score: 4 },
+    { text: "My order arrived two weeks late and no one replied to my email.", score: 5 },
+    { text: "Can I return an opened jar if I don't like the scent?", score: 3 },
+    { text: "This gave me a rash. I want a full refund today.", score: 5 },
+  ];
+
   return (
     <section className="ct-section" id="ideation">
       <div className="ct-eyebrow">07 · Ideation</div>
       <h2>Before the build — the messy part</h2>
       <p className="ct-muted">
-        This is what &ldquo;figuring it out&rdquo; actually looked like, before
-        it became the clean flow and blueprint you just saw. Each thread got
-        scored on how actionable it was — out of 5 — before we committed to it.
+        This is what &ldquo;figuring it out&rdquo; actually looked like: take
+        real comments and score how severe they are — <strong>1 is low</strong>
+        (easy, on-brand, draft a reply), <strong>5 is high</strong> (complaint
+        or sensitive — flag it, never auto-resolve).
       </p>
-      <div className="ct-sketch">
-        <span className="ct-sketch-tag">
-          what even counts as &ldquo;a comment&rdquo;?{" "}
-          <b style={{ color: "#b5654a" }}>★ 3/5</b>
+      <div className="ct-sev-legend" aria-label="Severity scale">
+        <span>
+          <i className="ct-sev-dot n1" /> 1 low
         </span>
-        <span className="ct-sketch-tag">
-          normal / vague / complaint — is that enough?{" "}
-          <b style={{ color: "#238b67" }}>★ 5/5</b>
+        <span>
+          <i className="ct-sev-dot n3" /> 3 needs care
         </span>
-        <span className="ct-sketch-tag">
-          what if it&apos;s sarcastic??{" "}
-          <b style={{ color: "#dbab47" }}>★ 2/5</b>
-        </span>
-        <span className="ct-sketch-tag">
-          who decides &ldquo;urgent&rdquo;?{" "}
-          <b style={{ color: "#238b67" }}>★ 4/5</b>
-        </span>
-        <span className="ct-sketch-tag">
-          can it say &ldquo;organic&rdquo;? — no.{" "}
-          <b style={{ color: "#238b67" }}>★ 5/5</b>
-        </span>
-        <span className="ct-sketch-tag">
-          what does Amaya actually need to see?{" "}
-          <b style={{ color: "#238b67" }}>★ 5/5</b>
-        </span>
-        <span className="ct-sketch-tag">
-          where does &ldquo;the brand&rdquo; even live?{" "}
-          <b style={{ color: "#dbab47" }}>★ 3/5</b>
+        <span>
+          <i className="ct-sev-dot n5" /> 5 high
         </span>
       </div>
+      <div className="ct-sketch">
+        {comments.map((c) => (
+          <span key={c.text} className={`ct-sketch-tag sev-${c.score}`}>
+            <span className="ct-comment">&ldquo;{c.text}&rdquo;</span>
+            <b className={`ct-sev n${c.score}`}>
+              ★ {c.score}/5
+            </b>
+          </span>
+        ))}
+      </div>
       <p>
-        The 5/5 threads became the actual build: three categories, a 1–5 urgency
-        score, and one hard rule — the system never resolves a complaint on its
-        own. The low-scoring threads (sarcasm detection, exact wording of
-        &ldquo;the brand&rdquo;) were noted, not solved — good next steps, not
-        this session&apos;s problem.
+        High-severity threads (4–5) became a hard rule: the system never
+        resolves a complaint on its own. Mid scores ask a clarifying question.
+        Low scores get a drafted reply, grounded in the docs, for Amaya to
+        post.
       </p>
     </section>
   );

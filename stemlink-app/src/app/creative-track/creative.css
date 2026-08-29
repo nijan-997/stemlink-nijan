@@ -502,15 +502,84 @@
 }
 
 .creative-track .ct-sketch-tag {
-  display: inline-block;
-  transform: rotate(-2deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(-1.5deg);
   background: #fff;
   border: 1px dashed #b8a488;
   border-radius: 8px;
-  padding: 8px 12px;
-  margin: 5px 8px 5px 0;
+  padding: 8px 10px 8px 12px;
+  margin: 6px 8px 6px 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 13px;
+  max-width: 100%;
+}
+
+.creative-track .ct-sketch-tag .ct-comment {
+  line-height: 1.35;
+}
+
+.creative-track .ct-sev {
+  flex-shrink: 0;
+  font-family: var(--font-inter), Inter, ui-sans-serif, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.creative-track .ct-sev.n1,
+.creative-track .ct-sev.n2 {
+  background: #dcf5eb;
+  color: #12694d;
+}
+
+.creative-track .ct-sev.n3 {
+  background: #fff0cf;
+  color: #835d0a;
+}
+
+.creative-track .ct-sev.n4,
+.creative-track .ct-sev.n5 {
+  background: #ffe3e0;
+  color: #9d3838;
+}
+
+.creative-track .ct-sev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.creative-track .ct-sev-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.creative-track .ct-sev-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.creative-track .ct-sev-dot.n1 {
+  background: #238b67;
+}
+
+.creative-track .ct-sev-dot.n3 {
+  background: #f5a623;
+}
+
+.creative-track .ct-sev-dot.n5 {
+  background: #db5b5b;
 }
 
 .creative-track .ct-flow {
